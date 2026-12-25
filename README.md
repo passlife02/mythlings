@@ -11,13 +11,13 @@
 ![Tests](https://img.shields.io/badge/tests-15%20passing-2EA44F)
 ![MIT](https://img.shields.io/badge/license-MIT-49B96A)
 
-[✨ 今晚遇见](#-今晚遇见七只小神话) · [🌙 逛一圈](#-先逛一圈不用装任何东西) · [🃏 收藏卡](#-把像素带回桌面) · [🛠️ 动手玩](#-三行命令开始玩) · [🌱 改编故事](#-它从哪里长出来)
+[✨ 今晚遇见](#-今晚遇见七只小神话) · [🌙 逛一圈](#-先逛一圈不用装任何东西) · [🃏 收藏卡](#-把像素带回桌面) · [🛠️ 动手玩](#-三行命令开始玩) · [🤝 开源致谢](#-开源致谢)
 
 </div>
 
 ---
 
-> **Mythlings** 是一个从开源像素生成器改编而来的原创小项目：上游引擎负责在代码里“画”出像素小怪，我们给它换了一套世界观，只挑选并重绘了七只小怪，再把它们做成 **45 帧循环动画 + 7 张 720×1000 收藏卡 + 1 个可离线翻阅、盖章、下载卡片的互动图鉴**。
+> **Mythlings · 小神话夜行图鉴** 是一本住着七只像素小精灵的夜间博物志：每一只都有自己的名字、派系、四维属性、小小魔法和一句悄悄话，还带着 **45 帧循环动画 + 7 张 720×1000 收藏卡 + 1 个可离线翻阅、盖章、下载卡片的互动图鉴**。
 
 不需要 GPU，不需要服务器，不需要联网加载字体或图片。**运行时只需要 Pillow。**
 
@@ -137,7 +137,7 @@ No.004  眠绢·哈欠  /  YAWN VEIL
 | `mythlings show 004` / `mythlings show yawnveil` | 在终端翻开某一只的完整档案，编号或 id 都行 |
 | `mythlings art` | 用 Pillow 重画七张收藏卡和夜游横幅 |
 | `mythlings build` | 重画美术并重新打包 `docs/index.html` |
-| `mythlings forge --out build/raw --install` | 调用随仓库附带的像素引擎，把七只小家伙重新“铸造”成 vivid 动画 GIF；再加 `mythlings build` 就会更新整本图鉴 |
+| `mythlings forge --out build/raw --install` | 调用内置像素生成引擎，把七只小家伙重新“铸造”成 vivid 动画 GIF；再加 `mythlings build` 就会更新整本图鉴 |
 | `mythlings --version` | 查看版本，当前 `1.0.0` |
 
 ### 🧪 自己验一遍
@@ -150,21 +150,11 @@ python -m unittest discover -s tests -v
 
 浏览器侧的交互也实际跑过：收藏盖章 → 刷新后保留；档案焦点进入对话框、关闭后回到卡片；`←` `→` `Esc` 键盘操作；从页面保存出来的 PNG 以 `89 50 4E 47` 开头；手机宽度 `390 px` 时页面宽度也是 `390 px`。
 
-## 🌱 它从哪里长出来
+## 🤝 开源致谢
 
-这个项目的起点是开源仓库 [MozeeB/pixel-asset-gen](https://github.com/MozeeB/pixel-asset-gen)（MIT）。上游用纯 Pillow 在代码里画出了 186 个通用游戏素材，风格偏古朴的 cel-shaded 像素画。
+MYTHLINGS 的像素角色生成基于 [MozeeB/pixel-asset-gen](https://github.com/MozeeB/pixel-asset-gen)（MIT）。在这个通用像素生成引擎之上，本项目新增了七只小神话的角色设定与档案、45 帧成品动画编排、Pillow 收藏卡绘制、单文件离线互动图鉴、Python 包与 CLI，以及测试。
 
-我们没有把它换个名字就交差，而是做了一层完整的**原创改编**：
-
-| 上游提供的能力 | Mythlings 做了什么 |
-| :--- | :--- |
-| 一个通用像素素材生成引擎 | 把它当作“铸造厂”，固定使用 `vivid` 画风、8 倍 GIF 导出，只生成被选中的七个基础物种 |
-| 一群通用 RPG 敌人 | 重新包装成七只原创小神话：露团、雾莓、蜜岩、眠绢、芽灯、糖骨、夜伞，各有独立档案、性格、魔法、故事和配色 |
-| 原始 sprite sheet 与调色板 | 新增整套 **收藏卡 OS**：720×1000 透明圆角卡、四颗手绘稀有度星、元素印章、自动换行签名台词、四维属性面板 |
-| — | 新增 **离线互动图鉴**：单 HTML 内嵌全部动画与卡片，粉彩卡片 + 深夜星空两种视觉语言，支持档案弹窗、键盘导航、随机夜游、本地收藏簿、PNG 导出与移动端适配 |
-| — | 新增 **Python 包与 CLI**：`list / show / art / build / forge`，一条命令即可从生成引擎重铸 GIF → 重绘卡片 → 重建图鉴 |
-
-> 更完整的来源、上游 commit 与新增内容清单见 [`THIRD_PARTY.md`](THIRD_PARTY.md)。上游的 MIT 许可保留在 [`LICENSE`](LICENSE)，本项目的原创改编层同样以 MIT 发布。
+完整的来源 commit、第三方许可与新增内容记录见 [`THIRD_PARTY.md`](THIRD_PARTY.md)。原项目版权与 MIT 许可见 [`LICENSE`](LICENSE)，本项目新增部分同样以 MIT 发布。
 
 ### 🗂️ 仓库里都有什么
 
@@ -181,10 +171,10 @@ mythlings/
 │  ├─ catalog.py                    ← 角色圣经：全部世界观数据
 │  ├─ render.py                     ← Pillow 绘制：卡片、星标、夜游横幅
 │  ├─ codex.py · codex_template.html← 单文件图鉴构建器与界面模板
-│  ├─ forge.py                      ← 调用上游引擎重铸七个物种
+│  ├─ forge.py                      ← 调用内置像素生成引擎重铸七个物种
 │  └─ cli.py · __main__.py          ← mythlings 命令
 ├─ ⚙️ engine/ · pipeline/ · sprites/ · generate_assets.py
-│                                   ← 上游 pixel-asset-gen 生成引擎（MIT）
+│                                   ← 第三方像素生成引擎（MIT，来源见 THIRD_PARTY.md）
 ├─ 🧪 tests/                         ← 15 个 unittest 测试
 ├─ pyproject.toml                   ← 可安装的 Python 项目配置
 ├─ THIRD_PARTY.md                   ← 来源与改编说明
