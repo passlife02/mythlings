@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mythlings"
+version = "1.0.0"
+description = "A field codex of seven tiny pixel familiars — animated GIFs, printable collector cards and an offline interactive gallery."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "passlife02" }]
+keywords = ["pixel-art", "pillow", "generative-art", "collector-cards", "offline-first", "gif"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Artistic Software",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = ["Pillow>=9.0"]
+
+[project.optional-dependencies]
+dev = ["setuptools>=68", "wheel"]
+
+[project.scripts]
+mythlings = "mythlings.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+py-modules = ["generate_assets"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mythlings*", "engine*", "pipeline*", "sprites*"]
+
+[tool.setuptools.package-data]
+mythlings = ["art/*.gif", "codex_template.html"]
